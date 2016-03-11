@@ -1,0 +1,9 @@
+# Report:
+For the final project I decided to switch from the Arduino 120801 Micro SD Card Reader to the Adafruit MicroSD Breakout Board (https://www.adafruit.com/products/254). The choice was mostly due to the added control of the Adafruit reader and was cost effective when purchased with the LCD shield and Arduino Uno which came from the same site. 
+
+Comparison: 
+Adafruit ![Adafruit MicroSD card breakout board](https://www.adafruit.com/images/970x728/254-02.jpg) 
+Arduino ![Arduino 120801 Micro SD Card Reader](http://gloimg.gearbest.com/gb/2014/201412/goods-img/1451973215583165275.jpg) 
+
+The chip that was most used for this project was the MCP23017 i2c 16 input/output port expander. 
+![](https://www.adafruit.com/images/970x728/732-00.jpg) It is incorporated into the LCD Shield and controlled using a variation of the Arduino LiquidCrystal library. The huge advantage of this chip is the reduction in necessary input ports needed on the Arduino Uno.
