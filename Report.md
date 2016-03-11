@@ -2,6 +2,7 @@
 For the final project I decided to switch from the Arduino 120801 Micro SD Card Reader to the Adafruit MicroSD Breakout Board (https://www.adafruit.com/products/254). The choice was mostly due to the added control but also because the breakout board was capable of running 5V the same as the LCD Shield. It was also quite cost effective when purchased with the LCD shield and Arduino Uno which came from the same site. 
 
 Comparison: 
+
 Adafruit Full Scematic: https://github.com/adafruit/MicroSD-breakout-board ![Adafruit MicroSD card breakout board](https://www.adafruit.com/images/970x728/254-02.jpg) 
 Arduino ![Arduino 120801 Micro SD Card Reader](http://gloimg.gearbest.com/gb/2014/201412/goods-img/1451973215583165275.jpg) 
 
@@ -10,5 +11,5 @@ The chip that was most used for this project was the MCP23017 i2c 16 input/outpu
 
 The LCD Shield:
 
-The hardest part about this particular model was in fact assembling it. When I first purchased it I did not realized that is was a kit which required me to solder it together. I have never soldered something before so the end result was not as neat as I might have wanted it but it was interesting to do and gave me a better idea as to the parts used in my project. In assembling the kit I followed the instructions given on the Adafruit website: https://learn.adafruit.com/rgb-lcd-shield?view=all
+The hardest part about this particular component was in fact assembling it. When I first purchased it I did not realized that is was a kit which required me to solder it together. I have never soldered something before so the end result was not as neat as I might have wanted it but it was interesting to do and gave me a better idea as to the parts used in my project. In assembling the kit I followed the instructions given on the Adafruit website: https://learn.adafruit.com/rgb-lcd-shield?view=all
 This guide also included instructions for coding which was much more intuitive than I had originally thought. ![](https://learn.adafruit.com/system/assets/assets/000/001/390/medium800/lcds___displays_purple.jpeg?1396771727)
