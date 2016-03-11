@@ -14,6 +14,12 @@ The LCD Shield:
 The hardest part about this particular component was in fact assembling it. When I first purchased it I did not realized that is was a kit which required me to solder it together. I have never soldered something before so the end result was not as neat as I might have wanted it but it was interesting to do and gave me a better idea as to the parts used in my project. In assembling the kit I followed the instructions given on the Adafruit website: https://learn.adafruit.com/rgb-lcd-shield?view=all
 This guide also included instructions for coding which was much more intuitive than I had originally thought. ![](https://learn.adafruit.com/system/assets/assets/000/001/390/medium800/lcds___displays_purple.jpeg?1396771727)
 
+The buttons added additional usage but while I did not focus on them in this part I did code a quick example of how level selection could be done using the LCD Shield. Eventually these buttons will correspond to a symbol position shown on the LCD screen. They must be pressed in order to complete the symbols puzzle. However after additional testing I am considering changing from buttons to switches and determining inputs using an 8-bit shifter. The buttons that come with the shield are good for changing the display but are very sensitive and a single click can register from once to multiple times making it difficult to determine the exact order they are pressed in.
+
+Video demonstration of buttons working through a level selection example: https://www.youtube.com/watch?v=BWi_QkHkBg4&feature=youtu.be
+
+ 
+
 
 Wiring:
 
