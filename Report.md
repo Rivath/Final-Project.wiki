@@ -15,3 +15,7 @@ The hardest part about this particular component was in fact assembling it. When
 This guide also included instructions for coding which was much more intuitive than I had originally thought. ![](https://learn.adafruit.com/system/assets/assets/000/001/390/medium800/lcds___displays_purple.jpeg?1396771727)
 
 
+Wiring:
+
+One of the goals for this project was minimizing pin assignments on the Arduino. The breakout board only used 4 digital pins in addition to power and ground. It is wired like this: 
+![](https://learn.adafruit.com/system/assets/assets/000/009/892/original/adafruit_products_microsdwiring.jpg?1396899097)
