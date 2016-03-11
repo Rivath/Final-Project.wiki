@@ -33,7 +33,7 @@ One of the goals for this project was minimizing pin assignments on the Arduino.
 The breakout board only used 4 digital pins in addition to power and ground. It is wired like this: 
 ![](https://learn.adafruit.com/system/assets/assets/000/009/892/original/adafruit_products_microsdwiring.jpg?1396899097)
 
-The LCD Shield used 2 analog pins in addition to power and ground. It is wired like this:
+The LCD Shield used 2 analog pins in addition to power and ground. It is wired like this and is compatible with multiple kinds of Arduino:
 
 ![](https://learn.adafruit.com/system/assets/assets/000/001/439/original/lcds___displays_RGB_LCD_WIRING_rev1.png?1396772126)
 
