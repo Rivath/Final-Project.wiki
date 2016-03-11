@@ -13,3 +13,5 @@ The LCD Shield:
 
 The hardest part about this particular component was in fact assembling it. When I first purchased it I did not realized that is was a kit which required me to solder it together. I have never soldered something before so the end result was not as neat as I might have wanted it but it was interesting to do and gave me a better idea as to the parts used in my project. In assembling the kit I followed the instructions given on the Adafruit website: https://learn.adafruit.com/rgb-lcd-shield?view=all
 This guide also included instructions for coding which was much more intuitive than I had originally thought. ![](https://learn.adafruit.com/system/assets/assets/000/001/390/medium800/lcds___displays_purple.jpeg?1396771727)
+
+
