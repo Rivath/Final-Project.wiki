@@ -13,7 +13,7 @@
 
 #Time and Cost
 
-I would estimate that I spent approximately 20 hours to complete this project from start to finish. The libraries I used were very well documented so the coding was simple and required little testing before it was correct to my specifications. The hardest and most time consuming part came from finding the material to make the mat out of and attaching the whole project together. The total cost of all components was roughly $68.35 which is a bit expensive for an alarm clock. A less accurate RTC could be used to save costs and the fore sensors did not need to be as sensitive as these were but overall I think the other components are necessary.
+I would estimate that I spent approximately 20 hours to complete this project from start to finish. The libraries I used were very well documented so the coding was simple and required little testing before it was correct to my specifications. The hardest and most time consuming part came from finding the material to make the mat out of and attaching the whole project together. The total cost of all components was roughly $68.35 which is a bit expensive for an alarm clock. A less accurate RTC could be used to save costs and the force sensors did not need to be as sensitive as these were but overall I think the other components are necessary.
 
 #The Project
 
@@ -48,7 +48,7 @@ The alarm simply uses the tone function after checking if the time given by the 
 
 #Demonstration
 
-The Brains: (https://www.youtube.com/watch?v=dC2qruClako)
+The Brains: (https://www.youtube.com/watch?v=dC2qruClako)  
 The Completed Version: (https://www.youtube.com/watch?v=oVw-TiYHYQM)
 
 #Conclusion
