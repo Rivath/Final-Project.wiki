@@ -34,7 +34,7 @@ Now while the LCD shield has a series of built in buttons they were fairly close
 ![alt tag](https://github.com/Rivath/Final-Project/blob/master/Wiring%20Diagram.PNG)  
 Figure (3) Wiring Diagram
 
-#The Code
+#How the Clock Works
 
 	#include <Wire.h>
 	#include <DS3231.h>
@@ -199,3 +199,5 @@ Figure (3) Wiring Diagram
 		delay(200);
 	  }
 	}
+
+#How the Alarm Works
