@@ -5,6 +5,7 @@
 - 2x Square Force-Sensitive Resistors (https://www.adafruit.com/products/1075) 
 - 8 Ohm Thin Plastic Speaker (https://www.adafruit.com/products/1891)
 - 4 Tactile Push Buttons (https://www.adafruit.com/products/367)
+- 2x 10k Ohm Resistors 
 - 6 Inch Breadboard
 - A 3x2 ft section of Memory foam Mattress Pad
 - A Pillowcase
@@ -32,3 +33,5 @@ Now while the LCD shield has a series of built in buttons they were fairly close
 
 ![alt tag](https://github.com/Rivath/Final-Project/blob/master/Wiring%20Diagram.PNG)  
 Figure (3) Wiring Diagram
+
+#The Code
