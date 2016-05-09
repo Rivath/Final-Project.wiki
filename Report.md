@@ -1,15 +1,19 @@
 #The Parts
 
-- Adafruit 16x2 Character Display LCD Shield (https://www.adafruit.com/product/772) 
-- Chronodot RTC Module v2.1 (https://www.adafruit.com/products/255)
-- 2x Square Force-Sensitive Resistors (https://www.adafruit.com/products/1075) 
-- 8 Ohm Thin Plastic Speaker (https://www.adafruit.com/products/1891)
-- 4 Tactile Push Buttons (https://www.adafruit.com/products/367)
-- 2x 10k Ohm Resistors 
-- 6 Inch Breadboard
-- A 3x2 ft section of Memory foam Mattress Pad
+- Adafruit 16x2 Character Display LCD Shield (https://www.adafruit.com/product/772) $19.95
+- Chronodot RTC Module v2.1 (https://www.adafruit.com/products/255) $17.50
+- 2x Square Force-Sensitive Resistors (https://www.adafruit.com/products/1075) $7.95 each
+- 8 Ohm Thin Plastic Speaker (https://www.adafruit.com/products/1891) $1.25
+- 4 Tactile Push Buttons (https://www.adafruit.com/products/367) $2.50
+- 2x 10k Ohm Resistors ~$0.15 each
+- Full Sized Breadboard (https://www.adafruit.com/product/239) $5.95
+- A 3x2 Foot Section of Memory Foam Mattress Pad
 - A Pillowcase
-- Pair of Shoe Inserts
+- Various Wires
+
+#Time and Cost
+
+I would estimate that I spent approximately 20 hours to complete this project from start to finish. The libraries I used were very well documented so the coding was simple and required little testing before it was correct to my specifications. The hardest and most time consuming part came from finding the material to make the mat out of and attaching the whole project together. The total cost of all components was roughly $68.35 which is a bit expensive for an alarm clock. A less accurate RTC could be used to save costs and the fore sensors did not need to be as sensitive as these were but overall I think the other components are necessary.
 
 #The Project
 
@@ -36,168 +40,17 @@ Figure (3) Wiring Diagram
 
 #How the Clock Works
 
-	#include <Wire.h>
-	#include <DS3231.h>
-	#include <Adafruit_RGBLCDShield.h>
-	#include <utility/Adafruit_MCP23017.h>
-
-	Adafruit_RGBLCDShield lcd = Adafruit_RGBLCDShield();
-
-	DS3231 clock; //sets clock directory
-	RTCDateTime dt;
-
-	int ahours; //the alarm hour value
-	int amins; //the alarm minute value
-
-	int fsrReading_1; //one force sensor variable
-	int fsrReading_2; //annother force sensor value
-
-	//check conditions
-	int foot_1; 
-	int foot_2;
-
-	//triggers the alarmActive() method
-	int alarmOn;
-
-	void setup() {
-	  Serial.begin(9600);
-	  pinMode(12, OUTPUT); //the speaker
-	  
-	  pinMode(11, INPUT); //
-	  digitalWrite(11, HIGH);
-	  pinMode(10, INPUT);
-	  digitalWrite(10, HIGH);
-	  pinMode(9, INPUT);
-	  digitalWrite(9, HIGH);
-	  pinMode(8, INPUT);
-	  digitalWrite(8, HIGH);
-
-	  
-	  lcd.begin(16, 2);
-
-	  // Initialize DS3231
-	  //Serial.println("Initialize DS3231");;
-	  clock.begin();
-
-	  // Set sketch compiling time
-	  clock.setDateTime(__DATE__, __TIME__);
-	}
-
-	void loop() {
-	  fsrReading_1 = analogRead(0);
-	  fsrReading_2 = analogRead(1);
-
-	  //Serial.println(fsrReading_1);
-	  //Serial.println(fsrReading_2);
-
-	  if ( fsrReading_1 > 500 && fsrReading_2 > 500) {
-		foot_1 = 1;
-		foot_2 = 1;
-	  }
-
-	  dt = clock.getDateTime();
-	  //Serial.println(dt.hour);
-	  //Serial.println(dt.minute);
-
-	  lcd.setCursor(4, 0);
-	  lcd.print(dt.year); //displays the current year
-	  lcd.setCursor(9, 0);
-	  lcd.print(dt.month); //displays the current month
-
-	  if (dt.month > 9) {
-		lcd.setCursor(12, 0);
-		lcd.print(dt.day); //this compensates the spacing on the LCD screen for when the month is 2 digits
-	  }
-	  else {
-		lcd.setCursor(11, 0);
-		lcd.print(dt.day); //displays the current day
-	  }
-
-	  lcd.setCursor(5, 1);
-	  if (dt.hour < 10) { //adjusts so that the spacing remains consistent 
-		lcd.print("0"); 
-		lcd.print(dt.hour);
-	  }
-	  else {
-		lcd.print(dt.hour);
-	  }
-	  lcd.print(":");
-	  lcd.setCursor(8, 1);
-	  if (dt.minute < 10) { //adjusts so that the spacing remains consistent 
-		lcd.print("0");
-		lcd.print(dt.minute);
-	  }
-	  else {
-		lcd.print(dt.minute);
-	  }
-	  alarmSet();
-	  if (dt.hour == ahours && dt.minute == amins) { //if the alarm variables match the time variables the alarm activates
-		alarmOn = 1;
-	  }
-	  if (alarmOn == 1) {
-		alarmActive();
-	  }
-	}
-
-	void alarmSet() {
-	  while (digitalRead(8) == LOW) { //the alarm set button
-		foot_1 = 0;
-		foot_2 = 0;
-
-		lcd.setCursor(10, 1);
-		lcd.print("Alarm"); //the alarm is only displayed while the alarm set button is held
-		lcd.setCursor(10, 0);
-		if (ahours < 10) {
-		  lcd.print("0");
-		  lcd.print(ahours);
-		}
-		else {
-		  lcd.setCursor(10, 0);
-		  lcd.print(ahours);
-		}
-		lcd.print(":");
-
-		if (amins < 10) {
-		  lcd.print("0");
-		  lcd.print(amins);
-		}
-		else {
-		  lcd.print(amins);
-		}
-		if (amins > 59) { //compensates so that amins never reaches 60
-		  ahours++;
-		  amins = 0;
-		}
-		if (amins < 0) { //the only way for ahours to be decreased if amins drops below 0
-		  ahours--;
-		  amins = 0;
-		}
-		if (ahours > 23) { //allows hours to wrap around so it never reaches 24
-		  ahours = 0;
-		}
-		if (digitalRead(11) == LOW) {
-		  amins++;
-		}
-		if (digitalRead(10) == LOW) {
-		  amins--;
-		}
-		if (digitalRead(9) == LOW) {
-		  ahours++;
-		}
-		delay(100);
-		lcd.clear(); //clears the lcd of the alarm code so the clock code can be written on top again
-	  }
-	}
-
-	void alarmActive() {
-	  if (foot_1 == 1 && foot_2 == 1) { //if both variables are high the alarm is turned off
-		noTone(12);
-		alarmOn = 0;
-	  }
-	  else {
-		tone(12, 1200, 200); //will run until sensors detect both feet
-		delay(200);
-	  }
-	}
+The RTC is incredibly accurate and by using the DS3231 library setting and reading times can be done using the examples. I based my code off of the DS3231_simple example then displayed the year, month, day, hour, and minute using my knowledge of the LCD shield. The display code has a few if conditions so that two digit month, day, minute, and hour values are displayed correctly with the spacing they should have.
 
 #How the Alarm Works
+
+The alarm simply uses the tone function after checking if the time given by the RTC and the time set by the user match. The alarm will not shut off until both force resistors register something pressing down on them. I had multiple variables that I used in testing that I decided to leave written in the code in case I want to modify this further.
+
+#Demonstration
+
+The Brains: (https://www.youtube.com/watch?v=dC2qruClako)
+The Completed Version: (https://www.youtube.com/watch?v=oVw-TiYHYQM)
+
+#Conclusion
+
+I had originally attempted to do this clock without the Chronodot RTC module using the Ardunio millis() method as I had previous experience with the millis() method from programming the countdown clock in our group project. However I am glad I used the Chronodot as it was easy to communicate with and incredibly accurate. The mat itself I am fairly satisfied with. If I was to improve this project I would like to have come up with a better way to mount the device and sensors other that cardboard and zip ties but a more permanent setting was not possible as the breadboard and LCD screen used in this project were also needed in the group project. Also while the breadboard and push buttons are functional I had originally hoped to create a custom PCB to mount the buttons to so that the user interface could be brought away from the wires. People stepping in areas they shouldn't is a problem when I was testing this mat on my friends so support on the bottom and top would be necessary to make this mat last longer. However the mat is functioning in the way I intended and because everything ran on IC2 a computer is not necessary for this clock to work as the Chronodot's external battery will keep the data running for approximately 8 years. Once the Ardunio is powered the LCD screen will immediately display the correct time.
